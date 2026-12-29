@@ -11,6 +11,7 @@ in
       with config.flake.modules.nixos;
       [
         base
+        keyboard
         amd
         audio
         niri

@@ -15,7 +15,10 @@ in
       ];
     };
 
-    home-manager.users.nicolai.imports = [ homeManager.niri ];
+    home-manager.users.nicolai = { pkgs, ... }: {
+      imports = [ homeManager.niri ];
+      home.packages = [ pkgs.opencode ];
+    };
 
     # Rebuild and switch from the local clone, from any directory.
     environment.shellAliases.system-rebuild = ''nixos-rebuild switch --flake "$HOME/nixos#nicolai-nixos" --impure --sudo'';
